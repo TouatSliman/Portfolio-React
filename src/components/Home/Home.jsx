@@ -49,20 +49,34 @@ function Home() {
 
         {/* Social Icons */}
         <div className="text-3xl flex gap-6 mt-4 mx-auto ">
-          <a href="https://www.facebook.com/slimane.tm" aria-label="Facebook">
+          <a
+            href="https://www.facebook.com/slimane.tm"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+          >
             <FaFacebook className="text-slate-400 p-[2px] hover:text-slate-300 transition duration-200" />
           </a>
           <a
             href="https://dz.linkedin.com/in/mustapha-touat"
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label="LinkedIn"
           >
             <AiFillLinkedin className="text-slate-400 hover:text-slate-300 transition duration-200" />
           </a>
-          <a href="https://github.com/touatsliman" aria-label="GitHub">
+          <a
+            href="https://github.com/touatsliman"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
             <AiFillGithub className="text-slate-400 hover:text-slate-300 transition duration-200" />
           </a>
           <a
             href="https://www.instagram.com/slimane.tm/"
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label="Instagram"
           >
             <AiFillInstagram className="text-slate-400 hover:text-slate-300 transition duration-200" />
