@@ -29,7 +29,7 @@ const MouseHighlight = () => {
     <div
       className="pointer-events-none fixed inset-0 w-screen h-screen z-30 transition-all duration-300"
       style={{
-        background: `radial-gradient(600px at ${position.x}px ${position.y}px, rgba(29, 78, 216, 0.15), transparent 80%)`,
+        background: `radial-gradient(600px at ${position.x}px ${position.y}px, rgba(34, 211, 238, 0.07), transparent 80%)`,
       }}
     />
   );

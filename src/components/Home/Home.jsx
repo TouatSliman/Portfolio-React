@@ -1,136 +1,197 @@
-import { FaFacebook, FaEye } from "react-icons/fa";
-import {
-  AiFillInstagram,
-  AiFillGithub,
-  AiFillLinkedin,
-  AiOutlineFundProjectionScreen,
-} from "react-icons/ai";
-import { GoDownload } from "react-icons/go";
-import { LuBadgeHelp } from "react-icons/lu";
 import { Link } from "react-router-dom";
+import { FaArrowRight, FaDownload } from "react-icons/fa6";
+import {
+  PageShell,
+  Reveal,
+  Eyebrow,
+  TerminalCard,
+  SocialLinks,
+  Chip,
+} from "../ui";
 import Type from "./Type";
 import MouseHighlight from "../MouseHighlight";
-import grid from "../../Assets/grid.png";
-import stackBackground from "../../Assets/stackBackground.webp";
 import cStudent from "../../Assets/cstudent.png";
+import {
+  PROFILE,
+  TERMINAL_LINES,
+  FOCUS,
+  STATS,
+} from "../../data/portfolio";
 
 function Home() {
+  const [first, last, ...rest] = PROFILE.name.split(" ");
+
   return (
-    <section className="relative flex flex-col lg:flex-row justify-between items-center bg-[#0F172A] w-full min-h-screen overflow-hidden">
+    <PageShell grid>
       <MouseHighlight />
 
-      {/* Grid Background Layer */}
-      <div
-        className="absolute top-0 left-0 w-full h-full opacity-40 z-10"
-        style={{
-          backgroundImage: `url(${grid})`,
-          backgroundSize: "contain",
-          backgroundRepeat: "repeat-y",
-          backgroundPosition: "center",
-        }}
-      ></div>
-
-      {/* Left Side Content */}
-      <div className="flex flex-col justify-between pb-10 items-start text-slate-200 text-left pt-[5vh] md:pt-[20vh] px-6 md:pl-[5vw] md:h-[100vh] w-full lg:w-[30rem]  z-20">
+      {/* Hero */}
+      <section className="grid items-center gap-12 pt-8 md:pt-14 lg:grid-cols-[1.15fr_0.85fr]">
+        {/* Left: identity */}
         <div>
-          <Type />
-          <h2 className="text-4xl md:text-[3.2rem] font-bold tracking-tight -tracking-[3px]">
-            Sliman Touat
+          <Reveal>
+            <Eyebrow>
+              {PROFILE.degreeShort} — Cloud Security
+            </Eyebrow>
+          </Reveal>
+
+          <Reveal delay={80}>
+            <h1 className="mt-7 font-display text-5xl leading-[1.02] text-slate-100 md:text-7xl">
+              {first} {last}
+              <span className="block bg-gradient-to-r from-cyan-300 via-teal-300 to-sky-400 bg-clip-text italic text-transparent">
+                {rest.join(" ")}
+              </span>
+            </h1>
+          </Reveal>
+
+          <Reveal delay={160}>
+            <p className="mt-6 h-10 font-display text-2xl italic text-slate-300 md:text-3xl">
+              <Type />
+            </p>
+          </Reveal>
+
+          <Reveal delay={240}>
+            <p className="mt-5 max-w-xl text-sm leading-7 text-slate-400">
+              Master's student in Networks &amp; Information Systems Security,
+              building secure full-stack applications and hardening the
+              infrastructure they run on — from IAM policies to CI/CD
+              pipelines.
+            </p>
+          </Reveal>
+
+          <Reveal delay={320}>
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Link
+                to="/projects"
+                className="group inline-flex items-center gap-2 rounded-full bg-cyan-300 px-6 py-3 text-sm font-semibold text-slate-950 no-underline shadow-[0_14px_35px_-12px_rgba(34,211,238,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-cyan-200"
+              >
+                View projects
+                <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+              <Link
+                to="/resume"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm text-slate-200 no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-300/50 hover:text-cyan-200"
+              >
+                <FaDownload className="text-xs" />
+                Resume
+              </Link>
+              <SocialLinks className="ml-1" />
+            </div>
+          </Reveal>
+        </div>
+
+        {/* Right: portrait + terminal */}
+        <div className="space-y-6">
+          <Reveal delay={200}>
+            <div className="relative">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-4 rounded-[32px] bg-cyan-400/[0.08] blur-2xl"
+              />
+              <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-slate-900/60">
+                <img
+                  src={cStudent}
+                  alt="Sliman Touat Mustapha"
+                  className="w-full object-cover"
+                />
+                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B1120] to-transparent" />
+              </div>
+              <Chip className="absolute -left-3 top-6 border-cyan-300/30 bg-[#0B1120]/90 text-cyan-300">
+                ☁️ cloud
+              </Chip>
+              <Chip className="absolute -right-3 top-1/3 border-cyan-300/30 bg-[#0B1120]/90 text-cyan-300">
+                🛰️ networks
+              </Chip>
+              <Chip className="absolute -left-2 bottom-10 border-cyan-300/30 bg-[#0B1120]/90 text-cyan-300">
+                🐧 linux
+              </Chip>
+            </div>
+          </Reveal>
+
+          <Reveal delay={300}>
+            <TerminalCard lines={TERMINAL_LINES} />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <Reveal delay={120}>
+        <div className="mt-20 grid gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.06] sm:grid-cols-3">
+          {STATS.map((s) => (
+            <div
+              key={s.value}
+              className="bg-[#0D1424] px-6 py-7 text-center transition-colors hover:bg-[#101a2e]"
+            >
+              <p className="font-display text-3xl italic text-cyan-300">
+                {s.value}
+              </p>
+              <p className="mt-2 text-xs leading-5 text-slate-500">
+                {s.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+
+      {/* Focus areas */}
+      <section aria-label="Focus areas" className="mt-24">
+        <Reveal>
+          <div className="mb-10">
+            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.28em] text-cyan-300/90">
+              Focus areas
+            </p>
+            <h2 className="font-display text-3xl text-slate-100 md:text-4xl">
+              Where I operate
+            </h2>
+          </div>
+        </Reveal>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {FOCUS.map((f, i) => (
+            <Reveal key={f.title} delay={i * 80}>
+              <div className="group h-full rounded-2xl border border-white/[0.06] bg-slate-900/50 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300/25 hover:shadow-[0_20px_45px_-20px_rgba(34,211,238,0.2)]">
+                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-400/[0.07] text-xl">
+                  <span aria-hidden="true">{f.icon}</span>
+                </div>
+                <h3 className="mb-2 text-sm font-semibold tracking-wide text-slate-100">
+                  {f.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-slate-400">
+                  {f.text}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA strip */}
+      <Reveal>
+        <section className="relative mt-24 overflow-hidden rounded-[28px] border border-cyan-300/15 bg-gradient-to-b from-slate-900/80 to-[#0a1628] px-6 py-14 text-center">
+          <div className="pointer-events-none absolute -top-20 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-cyan-400/[0.08] blur-3xl" />
+          <h2 className="relative font-display text-3xl italic text-slate-100 md:text-4xl">
+            Let's secure something together
           </h2>
-          <h3 className="text-base mt-1 text-sm text-slate-300">
-            Full-Stack Developer | Computer Science Student | Tech Enthusiast |
-            CTF Competitor
-          </h3>
-          <p className="pt-4 max-w-xl text-xs leading-6 text-slate-400">
-            Combining full-stack development skills with deep networking
-            knowledge to deliver comprehensive security solutions.
+          <p className="relative mx-auto mt-4 max-w-md text-sm leading-relaxed text-slate-400">
+            Open to internships, collaborations and good conversations about
+            cloud, networks and security.
           </p>
-        </div>
-
-        {/* Social Icons */}
-        <div className="text-3xl flex gap-6 mt-4 mx-auto ">
-          <a
-            href="https://www.facebook.com/slimane.tm"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Facebook"
-          >
-            <FaFacebook className="text-slate-400 p-[2px] hover:text-slate-300 transition duration-200" />
-          </a>
-          <a
-            href="https://dz.linkedin.com/in/mustapha-touat"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-          >
-            <AiFillLinkedin className="text-slate-400 hover:text-slate-300 transition duration-200" />
-          </a>
-          <a
-            href="https://github.com/touatsliman"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-          >
-            <AiFillGithub className="text-slate-400 hover:text-slate-300 transition duration-200" />
-          </a>
-          <a
-            href="https://www.instagram.com/slimane.tm/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram"
-          >
-            <AiFillInstagram className="text-slate-400 hover:text-slate-300 transition duration-200" />
-          </a>
-        </div>
-      </div>
-
-      <div
-        className="z-10 w-full lg:w-1/2 h-full lg:h-screen flex justify-center items-end bg-no-repeat bg-center bg-contain mt-10 lg:mt-0 md:pb-20"
-        style={{ backgroundImage: `url(${stackBackground})` }}
-      >
-        {/* Wrapper: image + shadow below it, stacked vertically*/}
-        <div className="relative flex flex-col items-center lg:mb-[-20px] md:mb-[-80px]  mb-0 max-w-[80%] md:max-w-[50%] lg:max-w-[58%] mx-auto z-20">
-          <img src={cStudent} alt="home pic" className="w-full" />
-
-          {/* Shadow fade div — sits BELOW the image, fades black → transparent upward */}
-          <div className="absolute bottom-0 left-0 w-full h-1/5 bg-gradient-to-t from-[#0F172A] to-transparent pointer-events-none" />
-        </div>
-      </div>
-
-      {/* Button Group (at bottom on large, below content on small) */}
-      <div className="w-full sm:h-92 lg:w-[30rem] text-slate-400 mt-10 text-sm flex flex-col justify-between items-center gap-6 mb-10 px-6 md:px-0 z-20">
-        <div className="w-full flex  sm:flex-row justify-center sm:justify-evenly items-center gap-6">
-          <Link
-            to="/about"
-            className="w-12 h-12 bg-slate-800/50 shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] backdrop-blur-sm rounded-full flex justify-center items-center hover:bg-slate-700 transition"
-          >
-            <LuBadgeHelp className="text-xl text-slate-300" />
-          </Link>
-          <Link
-            to="/projects"
-            className="w-12 h-12 bg-slate-800/50 shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] backdrop-blur-sm rounded-full flex justify-center items-center hover:bg-slate-700 transition"
-          >
-            <AiOutlineFundProjectionScreen className="text-xl text-slate-300" />
-          </Link>
-          <Link
-            to="/resume"
-            className="px-4 no-underline py-2 w-auto sm:w-42 h-12 bg-slate-800/50 shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] backdrop-blur-sm rounded-full flex justify-between items-center gap-4 hover:bg-slate-700 transition"
-          >
-            <span className="flex items-center text-slate-300">
-              <FaEye className="mr-1" />
-              <i className="text-xs">Resume</i>
-            </span>
-            <GoDownload className="text-slate-300 w-full" />
-          </Link>
-        </div>
-        <p>
-          Loosely designed in <b>Figma</b> and coded in{" "}
-          <b>Visual Studio Code</b> by yours truly. Built with <b>React.js</b>{" "}
-          and <b>Tailwind CSS</b>, deployed with <b>Render</b>. All text is set
-          in the Inter typeface.
-        </p>
-      </div>
-    </section>
+          <div className="relative mt-9 flex flex-wrap justify-center gap-3">
+            <Link
+              to="/about"
+              className="inline-flex items-center gap-2 rounded-full bg-cyan-300 px-7 py-3 text-sm font-semibold text-slate-950 no-underline shadow-[0_14px_35px_-12px_rgba(34,211,238,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-cyan-200"
+            >
+              More about me
+            </Link>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-7 py-3 text-sm text-slate-200 no-underline transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-300/50 hover:text-cyan-200"
+            >
+              Get in touch
+            </a>
+          </div>
+        </section>
+      </Reveal>
+    </PageShell>
   );
 }
 

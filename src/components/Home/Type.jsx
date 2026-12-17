@@ -1,23 +1,17 @@
 import Typewriter from "typewriter-effect";
+import { PROFILE } from "../../data/portfolio";
 
 function Type() {
   return (
     <Typewriter
       options={{
-        strings: [
-          "Hello",
-          "Bonjour",
-          "Hola",
-          "नमस्ते",
-          "مرحبا",
-          "Привет",
-        ],
+        strings: PROFILE.roles,
         autoStart: true,
         loop: true,
-        deleteSpeed: 50,
-        cursor: ".",
-        delay: 75,
-        pauseFor: 1500,
+        deleteSpeed: 45,
+        cursor: "_",
+        delay: 70,
+        pauseFor: 1600,
         wrapperClassName: "typewriter-text",
         cursorClassName: "typewriter-cursor",
       }}

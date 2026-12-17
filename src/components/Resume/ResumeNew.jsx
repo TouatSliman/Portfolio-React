@@ -19,8 +19,8 @@ function ResumeNew() {
   }, []);
 
   return (
-    <div className="relative bg-slate-900 text-slate-100 min-h-screen flex flex-col items-center justify-center px-4">
-      <span className="mt-24 inline-block text-xs uppercase tracking-widest text-teal-400 border border-teal-400/30 px-4 py-1 rounded-full mb-6">
+    <div className="relative bg-[#0B1120] text-slate-100 min-h-screen flex flex-col items-center justify-center px-4">
+      <span className="mt-24 mb-6 inline-block rounded-full border border-cyan-300/25 bg-cyan-400/[0.06] px-5 py-1.5 font-mono text-[11px] uppercase tracking-[0.3em] text-cyan-300">
         Resume
       </span>
       {/* Grid Background Layer */}
@@ -40,7 +40,7 @@ function ResumeNew() {
       {/* Return Link */}
       <Link
         to="/"
-        className="group no-underline fixed top-6 left-6 sm:top-8 sm:left-10 z-30 text-teal-300 text-sm inline-flex items-center hover:text-teal-200 transition"
+        className="group no-underline fixed top-6 left-6 sm:top-8 sm:left-10 z-30 text-cyan-300 text-sm inline-flex items-center hover:text-cyan-200 transition"
       >
         <FaArrowLeft className="mr-2 transition-transform duration-300 group-hover:-translate-x-1" />
         <span className="font-medium">Sliman Touat</span>
@@ -67,7 +67,7 @@ function ResumeNew() {
         href={pdf}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-30 bg-slate-800/50 text-teal-300 hover:bg-slate-700 hover:text-white transition shadow-lg backdrop-blur-md rounded-full p-3"
+        className="fixed bottom-6 right-6 z-30 bg-slate-800/60 text-cyan-300 hover:bg-cyan-300 hover:text-slate-950 transition shadow-lg backdrop-blur-md rounded-full p-3"
         title="Download CV"
       >
         <AiOutlineDownload size={24} />
